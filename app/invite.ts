@@ -6,7 +6,7 @@
   date, and the animation timing all live here. If you want to change the hosts' names,
   the date, the address, the itinerary, or how long the opening animation runs, this is
   the single place to do it. The other components hold no hard-coded copy or numbers,
-  they all read from the five exported objects below, which keeps the design and the
+  they all read from the seven exported objects below, which keeps the design and the
   animation code untouched when you just want to swap in real details.
 
   Everything committed here is placeholder content. Replace it and you have your own
@@ -14,10 +14,13 @@
   was drawn for, but nothing in the engine cares: change the copy and it is a birthday,
   an engagement, a housewarming, or a retirement party.
 
-  The five exports, in the order they appear:
+  The seven exports, in the order they appear:
     - invite:        every line printed on the invitation card itself.
     - moreInfo:      the "Click for more info" link label plus the whole /info screen
                      (title, subtitle, the three tiles, the closing note).
+    - ui:            the words that are not ON the card but are still read: the landing
+                     prompt, the countdown placard's heading, the print button.
+    - site:          your deployed URL, the browser tab title, the link-preview copy.
     - itineraryPage: the /info/itinerary schedule (title, back label, the time rows).
     - party:         the single absolute instant the countdown clock counts down to.
     - timing:        every stage boundary of the opening animation, in seconds.
