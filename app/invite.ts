@@ -130,7 +130,7 @@ export const site = {
   // CHANGE THIS to your own deployed domain. Next resolves the generated preview image
   // against it, so if it points somewhere else your invitation's preview will try to load
   // a stranger's image.
-  url: "https://waddle-invite.vercel.app",
+  url: "https://waddle-gamma.vercel.app",
   tabTitle: "You are invited!",
   shareTitle: "You Are Invited",
   shareDescription: "You are invited.",

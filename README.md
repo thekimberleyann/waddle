@@ -6,7 +6,9 @@ Tap the closed envelope. The flap opens in place, the invitation card rises out 
 confetti showers the screen, and a duck waddles in from the left leading a live countdown
 to the party. Behind the card sit an info screen, an itinerary, and a printable version.
 
-**Live demo:** _(deploy and drop the URL here)_
+**Live demo:** https://waddle-gamma.vercel.app
+
+The demo's countdown rolls (always 30 days out), so it never expires. Tap the envelope.
 
 The theme is butter yellow, cream and gold, deliberately never pink or blue, so the
 artwork never gives a gender reveal away. But the engine does not know what the occasion
