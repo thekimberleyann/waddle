@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+  Gender reveal e-invite palette. Gender-neutral by design: butter yellow and cream
+  stripes with a white scalloped card and warm gold accents, never pink or blue. There
+  is no dark mode here on purpose. The invitation always reads as the same warm, light
+  card.
+*/
+:root {
+  --cream: #fbf6e9;      /* lightest stripe / page base */
+  --butter: #f6e7a8;     /* the yellow stripe */
+  --butter-soft: #fbf1c4;/* a gentler butter for large fills */
+  --card: #ffffff;       /* the scalloped invitation card */
+  --ink: #6b5d3e;        /* warm brown text */
+  --ink-soft: #9a8c6a;   /* secondary text */
+  --gold: #c9a24b;       /* thin decorative lines */
+}
+
+/* Only the vars that some component actually reaches for as a Tailwind utility are
+   exposed here. cream/butter/butter-soft/card are deliberately NOT: every consumer reads
+   var(--cream) and friends directly in an inline style, so generating bg-cream/text-butter
+   utilities produced CSS nobody imported. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  /* Font family variables are provided by next/font in layout.tsx */
+  --font-serif: var(--font-eb-garamond);
+  --font-script: var(--font-parisienne);
+}
+
+html,
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  /* The animation slides ducks in from off-screen. Never show a horizontal scrollbar. */
+  overflow-x: hidden;
+}
+
+/*
+  ---------------------------------------------------------------------------
+  AMBIENT BACKGROUND LOOP (soft drifting clouds)
+  ---------------------------------------------------------------------------
+  A few very faint, low-contrast cloud blobs drift slowly and forever behind
+  everything so the scene still feels alive even after it has fully parked. The
+  cloud shapes themselves are drawn inline in Background.tsx (soft white radial
+  gradients); this stylesheet owns only the motion, because keyframes cannot be
+  expressed as React inline styles.
+
+  WHY a small back-and-forth drift instead of a full screen traverse: keeping the
+  travel to a few vw means the transform range is tiny (cheap to composite) and,
+  crucially, the static resting position (transform none) is exactly where each
+  cloud already sits. That makes the reduced-motion fallback below look identical
+  to the animated scene minus the movement, with no cloud snapping off-screen.
+
+  WHY transform-only (translate3d) and no opacity/filter animation: transforms run
+  on the compositor and never trigger layout or paint, so this stays effectively
+  free even on a phone. Each cloud carries its own duration and a negative
+  animation-delay (set inline) so the three are permanently out of phase and never
+  drift as a synchronized block.
+*/
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    /* A gentle sideways glide with a barely-there vertical lift at the midpoint. */
+    transform: translate3d(6vw, -1.4vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ambient-cloud {
+  /* Duration and delay are supplied per-cloud inline so each blob drifts on its
+     own slow clock; the shared easing keeps every glide smooth and calm. */
+  animation-name: ambient-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/*
+  Reduced motion: no drifting at all. Turning the animation off leaves each cloud
+  at its natural (transform none) resting spot, which is exactly the 0%/100%
+  keyframe, so reduced-motion visitors still see the same faint clouds, simply
+  held perfectly still.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .ambient-cloud {
+    animation: none;
+  }
+}
